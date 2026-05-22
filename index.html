@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laboratorio Dental | Prótesis de alta precisión</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- FontAwesome para iconografía de precisión -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      /* Fondo Inmersivo "Liquid Precision" - Dinámico y Sofisticado */
+      body {
+        background: #f0f4f8;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* Capa 1: Orbes Líquidos */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: 
+          radial-gradient(circle at 10% 20%, rgba(224, 238, 252, 0.8) 0%, transparent 40%),
+          radial-gradient(circle at 90% 80%, rgba(209, 227, 247, 0.8) 0%, transparent 40%),
+          radial-gradient(circle at 50% 50%, rgba(247, 250, 253, 0.5) 0%, transparent 60%),
+          radial-gradient(circle at 80% 10%, rgba(230, 255, 250, 0.6) 0%, transparent 30%),
+          radial-gradient(circle at 20% 90%, rgba(243, 240, 255, 0.6) 0%, transparent 30%);
+        z-index: -2;
+        filter: blur(80px);
+        animation: liquidFlow 25s ease-in-out infinite alternate;
+      }
+
+      /* Capa 2: Textura de Grano Premium (Reduce planitud digital) */
+      body::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: url("https://www.transparenttextures.com/patterns/p6.png");
+        opacity: 0.04;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      @keyframes liquidFlow {
+        0% { transform: scale(1) translate(0, 0) rotate(0deg); }
+        33% { transform: scale(1.1) translate(3%, 5%) rotate(2deg); }
+        66% { transform: scale(1.05) translate(-2%, 3%) rotate(-1deg); }
+        100% { transform: scale(1.2) translate(5%, -5%) rotate(1deg); }
+      }
+
+      /* Tarjetas Glassmorphism Refinadas */
+      .service-card,
+      .slide-content,
+      .promo-section,
+      .contact-wrapper,
+      .detail-view,
+      .cert-card {
+        background: rgba(255, 255, 255, 0.7) !important;
+        backdrop-filter: blur(25px) saturate(180%);
+        -webkit-backdrop-filter: blur(25px) saturate(180%);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        box-shadow: 
+          0 10px 40px -10px rgba(31, 38, 135, 0.08),
+          inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Micro-interacciones: Pulso y Elevación */
+      .btn-primary, .btn-secondary {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 0 20px rgba(14, 165, 233, 0.4);
+        animation: pulseEffect 1.5s infinite;
+      }
+
+      @keyframes pulseEffect {
+        0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.4); }
+        70% { box-shadow: 0 0 0 15px rgba(14, 165, 233, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+      }
+
+      .portfolio-item {
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        transition: border 0.3s ease;
+      }
+
+      .portfolio-item:hover {
+        border: 1px solid rgba(14, 165, 233, 0.8);
+      }
+
+      /* Sección de Garantía */
+      .cert-section {
+        padding: 60px 0;
+        margin-bottom: 40px;
+      }
+      .cert-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+      .cert-card {
+        padding: 2.5rem;
+        border-radius: 24px;
+        text-align: center;
+        transition: var(--transition-smooth);
+      }
+      .cert-icon {
+        font-size: 2.5rem;
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+      }
+      .cert-card p {
+        font-weight: 600;
+        color: var(--text-main);
+        font-size: 1.1rem;
+      }
+
+      /* Footer Corporativo */
+      .main-footer {
+        background: rgba(255, 255, 255, 0.5);
+        padding: 60px 0;
+        border-top: 1px solid var(--glass-border);
+        text-align: center;
+      }
+      .footer-disclaimer {
+        margin-top: 1rem;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        font-style: italic;
+      }
+
+      /* Iconos de tarjetas */
+      .card-icon {
+        font-size: 2.5rem;
+        color: var(--accent);
+        margin-bottom: 1.5rem;
+      }
+
+      /* Estilos específicos para la actualización de marca */
+      #home {
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+          url("imagenes/fondoinicio.jpeg");
+        background-size: cover;
+        background-position: center;
+        color: white;
+      }
+      #home p {
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .promo-section {
+        padding: 100px 0;
+        border-radius: 32px;
+        margin: 40px 0;
+      }
+      .promo-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+      .promo-img img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 32px;
+        box-shadow: var(--shadow-strong);
+      }
+      .promo-content h2 {
+        font-size: 3rem;
+        margin-bottom: 1.5rem;
+        color: var(--text-main);
+      }
+      .promo-content p {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        margin-bottom: 2rem;
+      }
+
+      .slide-image {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 20px;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow-soft);
+      }
+
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+      }
+
+      /* Servicios - Imágenes y Detalles */
+      .service-image-header {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 16px;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+      .detalles-servicio {
+        display: none;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(14, 165, 233, 0.2);
+        text-align: left;
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        animation: fadeIn 0.4s ease forwards;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @media (max-width: 768px) {
+        .promo-wrapper { grid-template-columns: 1fr; }
+        .promo-img img { height: 300px; }
+        .slide-image { height: 250px; }
+        .logo-text { font-size: 0.9rem; }
+      }
+    </style>
+  </head>
+  <body class="clinical-light">
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="container">
+        <div class="logo">
+          <span class="tech-icon"><i class="fas fa-atom"></i></span>
+          <span class="logo-text"
+            >Laboratorio Dental |
+            <span class="accent">Prótesis de alta precisión</span></span
+          >
+        </div>
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link active" data-section="home">Inicio</a></li>
+          <li><a href="#services" class="nav-link" data-section="services">Servicios</a></li>
+          <li><a href="#portfolio" class="nav-link" data-section="portfolio">Casos Clínicos</a></li>
+          <li><a href="#technology" class="nav-link" data-section="technology">Tecnología</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contacto</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <main id="main-content">
+      <!-- Home Section -->
+      <section id="home" class="section active">
+        <div class="container">
+          <div class="hero-content">
+            <h1 class="reveal">
+              Ingeniería Dental de <span class="gradient-text">Vanguardia</span>
+            </h1>
+            <p class="reveal-delay">
+              Soluciones protésicas de alta precisión para clínicas de élite.
+              Fusionamos técnica artesanal con tecnología digital de última
+              generación.
+            </p>
+            <div class="hero-actions reveal-delay-2">
+              <button class="btn btn-primary" onclick="navigateTo('services')">
+                Explorar Servicios
+              </button>
+              <a
+                href="https://wa.me/5491170097020?text=Hola,%20me%20gustaría%20solicitar%20un%20presupuesto%20para%20el%20laboratorio."
+                class="btn btn-secondary"
+                ><i class="fab fa-whatsapp"></i> Contactar WhatsApp</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section id="services" class="section">
+        <div class="container">
+          <header class="section-header">
+            <h2>Nuestros Servicios</h2>
+            <p>
+              Excelencia en cada detalle, garantizando estética y funcionalidad.
+            </p>
+          </header>
+          <div class="services-grid">
+            <div class="service-card tilt" data-detail="fixed">
+              <img src="imagenes/zirconiopremium.jpeg" alt="Estructuras Zirconio" class="service-image-header">
+              <div class="card-icon"><i class="fas fa-tooth"></i></div>
+              <h3>Prótesis Fija</h3>
+              <p>
+                Zirconio, disilicato de litio y cerámica sobre metal con ajuste
+                micrométrico.
+              </p>
+              <div class="detalles-servicio">
+                <p>Materiales Bio-compatibles de alta gama y diseño CAD/CAM de vanguardia para un ajuste perfecto y durabilidad garantizada.</p>
+              </div>
+              <button class="btn-text">Ver detalles <i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="service-card tilt" data-detail="esthetic">
+              <img src="imagenes/carillaslitioporcelana.jpeg" alt="Alta Estética" class="service-image-header">
+              <div class="card-icon"><i class="fas fa-wand-magic-sparkles"></i></div>
+              <h3>Alta Estética</h3>
+              <p>
+                Carillas premium y diseños de sonrisa personalizados mediante
+                tecnología CAD/CAM.
+              </p>
+              <div class="detalles-servicio">
+                <p>Materiales Bio-compatibles de alta gama y diseño CAD/CAM de vanguardia para un ajuste perfecto y estética natural superior.</p>
+              </div>
+              <button class="btn-text">Ver detalles <i class="fas fa-chevron-down"></i></button>
+            </div>
+            <div class="service-card tilt" data-detail="implants">
+              <img src="imagenes/cromo.jpeg" alt="Soluciones sobre Implantes" class="service-image-header">
+              <div class="card-icon"><i class="fas fa-shield-virus"></i></div>
+              <h3>Soluciones s/ Implantes</h3>
+              <p>
+                Prótesis híbridas, barras y estructuras sobre implantes con estabilidad biomecánica.
+              </p>
+              <div class="detalles-servicio">
+                <p>Materiales Bio-compatibles de alta gama y diseño CAD/CAM de vanguardia para una integración pasiva perfecta sobre los pilares.</p>
+              </div>
+              <button class="btn-text">Ver detalles <i class="fas fa-chevron-down"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Portfolio Gallery Section -->
+      <section id="portfolio" class="section">
+        <div class="container">
+          <header class="section-header">
+            <h2>Galería de Precisión</h2>
+            <p>
+              Muestras reales de nuestros materiales y rehabilitaciones
+              protésicas de alta complejidad.
+            </p>
+          </header>
+          <div class="portfolio-grid">
+            <div class="portfolio-item tilt">
+              <img src="imagenes/caso1.jpeg" alt="Estructuras de Circonio CAD/CAM" />
+              <div class="portfolio-overlay">
+                <h3>Estructuras de Circonio CAD/CAM</h3>
+                <p>Ajuste micrométrico y alta resistencia para tramos largos.</p>
+              </div>
+            </div>
+            <div class="portfolio-item tilt">
+              <img src="imagenes/litioporcelana.jpeg" alt="Coronas de Disilicato de Litio" />
+              <div class="portfolio-overlay">
+                <h3>Coronas de Disilicato de Litio</h3>
+                <p>Máxima estética y traslucidez natural (E-Max).</p>
+              </div>
+            </div>
+            <div class="portfolio-item tilt">
+              <img src="imagenes/cromo.jpeg" alt="Prótesis Híbridas sobre Implantes" />
+              <div class="portfolio-overlay">
+                <h3>Prótesis Híbridas sobre Implantes</h3>
+                <p>Rehabilitación fija con alta estabilidad mecánica.</p>
+              </div>
+            </div>
+            <div class="portfolio-item tilt">
+              <img src="imagenes/caso12.jpeg" alt="Rehabilitaciones de Alta Complejidad" />
+              <div class="portfolio-overlay">
+                <h3>Rehabilitaciones de Alta Complejidad</h3>
+                <p>Casos integrales con diseño de sonrisa personalizado.</p>
+              </div>
+            </div>
+            <div class="portfolio-item tilt">
+              <img src="imagenes/removibles.jpeg" alt="Prótesis Removibles de Alta Resistencia" />
+              <div class="portfolio-overlay">
+                <h3>Prótesis Removibles de Alta Resistencia</h3>
+                <p>Estructuras ligeras con retenedores estéticos.</p>
+              </div>
+            </div>
+            <div class="portfolio-item tilt">
+              <img src="imagenes/caso9.jpeg" alt="Cerámica sobre Metal Láser" />
+              <div class="portfolio-overlay">
+                <h3>Cerámica sobre Metal Láser</h3>
+                <p>Fusión perfecta entre metal sinterizado y cerámica premium.</p>
+              </div>
+            </div>
+            <div class="portfolio-item tilt">
+              <img src="imagenes/carillaszirconio.jpeg" alt="Carillas de Zirconio Ultrafinas" />
+              <div class="portfolio-overlay">
+                <h3>Carillas de Zirconio Ultrafinas</h3>
+                <p>Mínima invasión con máxima durabilidad.</p>
+              </div>
+            </div>
+            <div class="portfolio-item tilt">
+              <img src="imagenes/caso14.jpeg" alt="Bio-Sistemas Flexibles" />
+              <div class="portfolio-overlay">
+                <h3>Bio-Sistemas Flexibles</h3>
+                <p>Polímeros biocompatibles de última generación.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Technology Slider (Pasarela) -->
+      <section id="technology" class="section">
+        <div class="container">
+          <header class="section-header">
+            <h2>Flujo Digital Avanzado</h2>
+            <p>
+              Invertimos en la tecnología más puntera del mercado para
+              resultados predecibles.
+            </p>
+          </header>
+          <div class="slider-container">
+            <div class="slider-track">
+              <div class="slide">
+                <div class="slide-content">
+                  <span class="slide-step">01</span>
+                  <div class="card-icon"><i class="fas fa-notes-medical"></i></div>
+                  <img src="imagenes/escaneadointraoral.jpeg" alt="Escaneado Intraoral" class="slide-image" />
+                  <h3>Escaneado Intraoral</h3>
+                  <p>Capturamos la reality clínica del paciente sin moldes tradicionales.</p>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="slide-content">
+                  <span class="slide-step">02</span>
+                  <div class="card-icon"><i class="fas fa-desktop"></i></div>
+                  <img src="imagenes/DiseñoCAD3D.jpeg" alt="Diseño CAD 3D" class="slide-image" />
+                  <h3>Diseño CAD 3D</h3>
+                  <p>Planificamos cada pieza de forma virtual con precisión micrónica.</p>
+                </div>
+              </div>
+              <div class="slide">
+                <div class="slide-content">
+                  <span class="slide-step">03</span>
+                  <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                  <img src="imagenes/fresadorobotizado.jpeg" alt="Fresado Robotizado" class="slide-image" />
+                  <h3>Fresado Robotizado</h3>
+                  <p>Tallado robotizado de 5 ejes con fidelidad absoluta al diseño digital.</p>
+                </div>
+              </div>
+            </div>
+            <div class="slider-nav">
+              <button class="slider-btn prev"><i class="fas fa-arrow-left"></i></button>
+              <button class="slider-btn next"><i class="fas fa-arrow-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nueva Sección de Publicidad Atractiva -->
+      <section class="promo-section">
+        <div class="container">
+          <div class="promo-wrapper">
+            <div class="promo-img tilt">
+              <img src="imagenes/publicidad.jpeg" alt="Estética Dental Avanzada" />
+            </div>
+            <div class="promo-content">
+              <h2>Precisión Quirúrgica, <span class="gradient-text">Estética Natural</span></h2>
+              <p>
+                Elevamos el estándar de tus rehabilitaciones protésicas. Trabajo
+                puntual con tecnología CAD/CAM y materiales premium.
+              </p>
+              <a href="https://wa.me/5491170097020" class="btn btn-primary">Iniciar un Caso <i class="fas fa-plus-circle"></i></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sección de Garantía y Materiales Certificados -->
+      <section class="cert-section">
+        <div class="container">
+          <div class="cert-grid">
+            <div class="cert-card">
+              <i class="fas fa-microscope cert-icon"></i>
+              <p>Materiales Bio-compatibles Certificados</p>
+            </div>
+            <div class="cert-card">
+              <i class="fas fa-stopwatch cert-icon"></i>
+              <p>Tiempos de Entrega Estrictos</p>
+            </div>
+            <div class="cert-card">
+              <i class="fas fa-network-wired cert-icon"></i>
+              <p>Compatibilidad Total (iTero, 3Shape, etc.)</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="contact-wrapper">
+            <div class="contact-info">
+              <h2>Contacto Profesional</h2>
+              <p>Estamos listos para elevar el estándar de su clínica dental.</p>
+              <ul class="contact-list">
+                <li><i class="fas fa-location-dot"></i> Buenos Aires, Argentina</li>
+                <li><i class="fab fa-whatsapp"></i> +54 9 11 7009-7020</li>
+                <li><i class="fas fa-envelope"></i> <a href="mailto:altatecnicadental.lab@gmail.com">altatecnicadental.lab@gmail.com</a></li>
+              </ul>
+            </div>
+            <form class="contact-form">
+              <div class="form-group">
+                <input type="text" placeholder="Nombre de la Clínica / Doctor" required />
+              </div>
+              <div class="form-group">
+                <input type="email" placeholder="Correo Electrónico" required />
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Enviar Solicitud <i class="fas fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      <div class="container">
+        <p><strong>&copy; 2026 Laboratorio Dental | Prótesis de alta precisión</strong></p>
+        <p class="footer-disclaimer">Atención exclusiva a clínicas y profesionales odontólogos. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

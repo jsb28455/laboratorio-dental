@@ -1,0 +1,24 @@
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Content Security Policy (CSP): Estricto pero funcional
+    # Permite scripts/estilos propios, Google Fonts, FontAwesome, imágenes locales y WhatsApp
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https://images.unsplash.com https://www.transparenttextures.com; connect-src 'self' https://wa.me; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self';"
+
+    # Anti-Clickjacking: Evita que el sitio sea embebido en iframes
+    X-Frame-Options = "DENY"
+
+    # Anti-MIME-Sniffing: Fuerza al navegador a respetar el tipo de contenido declarado
+    X-Content-Type-Options = "nosniff"
+
+    # Referrer Policy: Protege la privacidad al navegar hacia enlaces externos
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+    # Permissions Policy: Desactiva sensores y funciones innecesarias para mayor privacidad
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+
+    # HSTS: Fuerza HTTPS durante 1 año
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+    # XSS Protection: Cabecera legacy para navegadores antiguos
+    X-XSS-Protection = "1; mode=block"
